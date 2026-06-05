@@ -1,0 +1,154 @@
+.country-page-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 2rem 4rem;
+}
+
+.country-page-shell .back-button {
+  margin-bottom: 2rem;
+}
+
+.country-detail-panel {
+  background: #ffffff;
+  border-radius: 32px;
+  padding: 2rem;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+}
+
+.country-hero {
+  display: grid;
+  grid-template-columns: minmax(280px, 42%) 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.country-flag-card {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+.country-flag-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.country-summary {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.country-meta {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.country-badge {
+  display: inline-flex;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.country-summary h1 {
+  font-size: clamp(2rem, 2.2vw, 2.75rem);
+  margin: 0;
+  color: #0f172a;
+}
+
+.country-official {
+  color: #64748b;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.country-grid-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.country-info-block {
+  background: #f8fafc;
+  border-radius: 22px;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.country-info-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.country-info-item span {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.country-info-item strong {
+  color: #0f172a;
+  font-size: 0.95rem;
+}
+
+.borders-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.borders-label {
+  font-size: 0.95rem;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.borders-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.border-pill {
+  padding: 0.8rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  background: #ffffff;
+  color: #1d4ed8;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.border-pill:hover {
+  transform: translateY(-1px);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.borders-empty {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 960px) {
+  .country-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .country-page-shell {
+    padding: 1.5rem 1.25rem 3rem;
+  }
+
+  .country-detail-panel {
+    padding: 1.5rem;
+  }
+}
