@@ -1,56 +1,64 @@
-import { useState, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import SearchBar from '../components/SearchBar';
-import FilterBar from '../components/FilterBar';
 import CountryCard from '../components/CountryCard';
 import Loader from '../components/Loader';
-import { useCountries } from '../hooks/useCountries';
 
 export default function Home() {
   const [query, setQuery] = useState('');
-  const [region, setRegion] = useState('All');
-  const { countries, loading, error } = useCountries();
+  const [countries, setCountries] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
-  const filteredCountries = useMemo(() => {
-    const lowerQuery = query.trim().toLowerCase();
+  useEffect(() => {
+    if (!query) {
+      setCountries([]);
+      setError(null);
+      return;
+    }
 
-    return countries.filter((country) => {
-      const name = country.name?.common?.toLowerCase() ?? '';
-      const regionName = country.region?.toLowerCase() ?? '';
-      const matchesQuery = lowerQuery === '' || name.includes(lowerQuery);
-      const matchesRegion = region === 'All' || regionName === region.toLowerCase();
-      return matchesQuery && matchesRegion;
-    });
-  }, [countries, query, region]);
+    const timer = setTimeout(() => {
+      const fetchCountries = async () => {
+        setLoading(true);
+        setError(null);
+        try {
+          const res = await fetch(
+            `https://restcountries.com/v3.1/name/${encodeURIComponent(query)}`
+          );
+          if (!res.ok) throw new Error('No countries found.');
+          const data = await res.json();
+          setCountries(data);
+        } catch (err) {
+          setCountries([]);
+          setError(err.message || 'Failed to fetch countries.');
+        } finally {
+          setLoading(false);
+        }
+      };
 
-  const handleQueryChange = (newQuery) => {
-    setQuery(newQuery);
-  };
+      fetchCountries();
+    }, 400);
 
-  const handleRegionChange = (newRegion) => {
-    setRegion(newRegion);
-  };
+    return () => clearTimeout(timer);
+  }, [query]);
 
   return (
-    <div className="main-container">
-      <div className="home-actions">
-        <SearchBar query={query} onQueryChange={handleQueryChange} />
-        <FilterBar region={region} onRegionChange={handleRegionChange} />
-      </div>
+    <div className="home">
+      <SearchBar query={query} onQueryChange={setQuery} />
 
-      {loading ? (
-        <Loader />
-      ) : error ? (
-        <div className="error-message">{error}</div>
-      ) : filteredCountries.length > 0 ? (
-        <div className="country-grid">
-          {filteredCountries.map((country) => (
+      {loading && <p className="home__status">Loading...</p>}
+
+      {error && <p className="home__status home__status--error">{error}</p>}
+
+      {!loading && !error && countries.length > 0 && (
+        <div className="cards-grid">
+          {countries.map((country) => (
             <CountryCard key={country.cca3} country={country} />
           ))}
         </div>
-      ) : (
-        <div className="empty-state">
-          <p>No countries found. Try a different search or region filter.</p>
-        </div>
+      )}
+
+      {!loading && !error && countries.length === 0 && !query && (
+        <p className="home__status">Start searching to explore countries.</p>
       )}
     </div>
   );
